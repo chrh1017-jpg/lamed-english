@@ -242,7 +242,7 @@
         <tbody>
           <tr><td>초등<br><small>파닉스 · 초등기초 · 초등심화</small></td><td>주 5회, 60분</td><td>250,000원</td><td>기본 교재 1권 포함</td></tr>
           <tr><td>중등<br><small>중등기초 · 중등심화</small></td><td>주 5회, 60분</td><td>270,000원</td><td>교재비 별도</td></tr>
-          <tr><td>고등<br><small>고등입시</small></td><td>주 5회, 60분</td><td>350,000원</td><td><span class="todo">교재비 포함 여부</span></td></tr>
+          <tr><td>고등<br><small>고등입시</small></td><td>주 3회, 120분</td><td>350,000원</td><td>교재비 별도</td></tr>
         </tbody>
       </table>
     </div>
@@ -291,7 +291,8 @@
         <h3>상담 안내</h3>
         <ul>
           <li><b>운영 시간</b>평일 오후 1:30 ~ 9:30<br>토요일 오전 10:00 ~ 12:00</li>
-          <li><b>방문 상담</b>월~금 <span class="todo">오후 ○시~○시</span></li>
+          <li><b>방문 상담</b>운영 시간 내 (월~토)</li>
+          <li><b>레벨테스트</b>약 20분 소요</li>
           <li><b>전화 상담</b>협의한 시간</li>
           <li><b>문의 전화</b>061-287-0509<br>010-3311-1170</li>
         </ul>
@@ -347,8 +348,8 @@
         </div>
 
         <ul class="notice">
-          <li>초등은 레벨테스트가 필수이며, 중등은 내신 성적으로 대신할 수 있습니다.</li>
-          <li>학생만 방문하는 경우, 테스트 후 결과를 전화로 상담해 드립니다.</li>
+          <li>방문 상담 시 레벨테스트(약 20분)를 함께 진행합니다.</li>
+          <li>상담은 평일 오후 1:30~9:30, 토요일 오전 10:00~12:00에 가능합니다.</li>
         </ul>
 
         <details class="agree">
@@ -417,9 +418,17 @@
   const max=new Date(today);max.setDate(max.getDate()+14);
   const dateEl=document.getElementById('date');dateEl.min=fmt(today);dateEl.max=fmt(max);
 
-  // 시간 슬롯 (방문 상담: 14:00~20:00, 30분 단위) — 원장님 운영 시간에 맞게 수정
+  // 시간 슬롯 (30분 단위) — 평일 13:30~21:00, 토요일 10:00~11:30
   const slots=document.getElementById('slots');
-  for(let h=14;h<20;h++)for(const m of['00','30']){const t=`${h}:${m}`;slots.insertAdjacentHTML('beforeend',`<input type="radio" name="time" id="t${h}${m}" value="${t}"><label for="t${h}${m}">${t}</label>`);}
+  function buildSlots(){
+    const d=dateEl.value?new Date(dateEl.value+'T00:00').getDay():1;
+    const [start,end]=d===6?[10*60,11*60+30]:[13*60+30,21*60];
+    slots.innerHTML='';
+    if(d===0){slots.innerHTML='<p class="hint" style="margin:0">일요일은 상담이 없습니다.</p>';return;}
+    for(let x=start;x<=end;x+=30){const t=`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`,id='t'+x;
+      slots.insertAdjacentHTML('beforeend',`<input type="radio" name="time" id="${id}" value="${t}"><label for="${id}">${t}</label>`);}
+  }
+  dateEl.addEventListener('change',buildSlots);buildSlots();
 
   // 전화상담이면 시간 선택 숨김
   document.querySelectorAll('input[name=method]').forEach(r=>r.onchange=()=>{
@@ -431,14 +440,14 @@
     e.preventDefault();
     const v=id=>document.getElementById(id).value.trim();
     const err=document.getElementById('err');
-    const day=dateEl.value?new Date(dateEl.value).getDay():null;
+    const day=dateEl.value?new Date(dateEl.value+'T00:00').getDay():null;
     const method=document.querySelector('input[name=method]:checked').value;
     let msg='';
     if(!v('name'))msg='학생 이름을 입력해 주세요.';
     else if(!v('grade'))msg='학년을 입력해 주세요.';
     else if(!/^01[0-9]-?\d{3,4}-?\d{4}$/.test(v('phone')))msg='학부모 연락처를 확인해 주세요.';
     else if(!dateEl.value||dateEl.value<dateEl.min||dateEl.value>dateEl.max)msg='희망 날짜를 2주 이내로 선택해 주세요.';
-    else if(method==='방문상담'&&(day===0||day===6))msg='방문 상담은 평일(월~금)만 가능합니다.';
+    else if(day===0)msg='일요일은 상담이 없습니다. 월~토 중에서 선택해 주세요.';
     else if(!document.querySelector('input[name=other]:checked'))msg='다른 영어 학습 여부를 선택해 주세요.';
     else if(!v('level'))msg='현재 영어 수준을 선택해 주세요.';
     else if(!document.getElementById('agree').checked)msg='개인정보 수집·이용에 동의해 주세요.';
@@ -454,7 +463,7 @@
 
     document.getElementById('doneMsg').innerHTML=`${data.name} 학생 · ${data.method}<br>${data.date} ${data.time}<br><br>확인 후 ${data.phone}로 확정 연락을 드리겠습니다.`;
     document.getElementById('done').classList.add('open');
-    e.target.reset();document.getElementById('timeGroup').style.display='block';
+    e.target.reset();document.getElementById('timeGroup').style.display='block';buildSlots();
   });
 </script>
 </body>
