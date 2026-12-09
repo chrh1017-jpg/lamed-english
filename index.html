@@ -118,30 +118,33 @@
   .director blockquote{font-weight:800;color:var(--forest);font-size:1.2rem;line-height:1.5;border-left:5px solid var(--lime);padding-left:16px;margin-bottom:24px}
   @media(max-width:760px){.director{grid-template-columns:1fr;gap:0;padding:0 26px}.director .photo{margin-right:auto!important}.director .d-text{padding:36px 0 10px}.director .photo{max-width:224px;margin:0 auto}.director::after{right:50%;margin-right:-112px;width:224px;height:224px}}
 
-  /* Curriculum (dark) */
-  section.dark{background:var(--forest);color:#fff;position:relative;overflow:hidden}
-  section.dark .sec-head h2{color:#fff}
-  section.dark .sec-head p{color:rgba(255,255,255,.72)}
+  /* Curriculum (light) */
+  section.dark{background:linear-gradient(180deg,#f1f8cf 0%,#fbfdf1 100%);position:relative;overflow:hidden}
+  section.dark::before{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;background:var(--lime);opacity:.18}
+  section.dark .wrap{position:relative}
   .tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .track{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:28px}
-  .track.mid{background:var(--lime);color:var(--on-lime);border-color:var(--lime)}
-  .track .tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(203,232,2,.16);color:var(--lime);margin-bottom:12px}
+  .track{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 4px 18px rgba(60,80,0,.06)}
+  .track.mid{background:var(--lime);color:var(--on-lime);border-color:var(--lime-2)}
+  .track .tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--lime-soft);color:var(--olive);margin-bottom:12px}
   .track.mid .tag{background:var(--on-lime);color:var(--lime)}
-  .track h3{font-size:1.2rem;font-weight:900;margin-bottom:4px}
-  .track p{font-size:.94rem;opacity:.8}
+  .track h3{font-size:1.2rem;font-weight:900;margin-bottom:4px;color:var(--char)}
+  .track.mid h3{color:var(--on-lime)}
+  .track p{font-size:.94rem;color:var(--muted)}
+  .track.mid p{color:#3a4a00}
   .sub-head{margin:72px 0 24px}
-  .sub-head h3{font-size:1.45rem;font-weight:900;color:var(--lime);letter-spacing:-.02em}
-  .sub-head p{color:rgba(255,255,255,.72);margin-top:6px}
+  .sub-head h3{font-size:1.45rem;font-weight:900;color:var(--forest);letter-spacing:-.02em}
+  .sub-head h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lime-2);margin-right:10px;vertical-align:middle;position:relative;top:-2px}
+  .sub-head p{color:var(--muted);margin-top:6px}
   .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:st}
-  .steps li{counter-increment:st;position:relative;background:rgba(255,255,255,.06);border-radius:16px;padding:22px 20px;border-top:4px solid var(--lime)}
-  .steps li::before{content:"STEP " counter(st);display:block;font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--lime);margin-bottom:6px}
-  .steps li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--lime);font-weight:900;z-index:1}
-  .steps b{display:block;font-size:1.5rem;font-weight:900}
-  .steps span{font-size:.9rem;color:rgba(255,255,255,.72)}
+  .steps li{counter-increment:st;position:relative;background:#fff;border-radius:16px;padding:22px 20px;border-top:4px solid var(--lime);box-shadow:0 4px 18px rgba(60,80,0,.06)}
+  .steps li::before{content:"STEP " counter(st);display:block;font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--olive);margin-bottom:6px}
+  .steps li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--olive);font-weight:900;z-index:1}
+  .steps b{display:block;font-size:1.5rem;font-weight:900;color:var(--char)}
+  .steps span{font-size:.9rem;color:var(--muted)}
   .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .pills span{border:1.5px solid var(--lime);color:var(--lime);font-weight:800;padding:8px 18px;border-radius:999px;font-size:.92rem}
+  .pills span{background:#fff;border:1.5px solid var(--lime-2);color:var(--olive);font-weight:800;padding:8px 18px;border-radius:999px;font-size:.92rem}
   .books{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .book{background:#fff;color:var(--ink);border-radius:16px;padding:22px 24px;border-left:6px solid var(--lime)}
+  .book{background:#fff;color:var(--ink);border-radius:16px;padding:22px 24px;border-left:6px solid var(--lime);box-shadow:0 4px 18px rgba(60,80,0,.06)}
   .book b{display:block;font-size:1.12rem;font-weight:900;color:var(--forest);margin-bottom:4px}
   .book p{font-size:.92rem;color:var(--muted)}
   @media(max-width:900px){.tracks,.books{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(2)::after{display:none}}
@@ -356,7 +359,7 @@
 </section>
 
 <!-- 4. 수업 안내 -->
-<section id="courses" class="alt">
+<section id="courses">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-label">Courses</div>
@@ -380,7 +383,7 @@
 </section>
 
 <!-- 4. 학습 관리 (포털·체험 페이지 없음) -->
-<section id="care">
+<section id="care" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-label">Care</div>
@@ -396,7 +399,7 @@
 </section>
 
 <!-- 5. 학원 둘러보기 -->
-<section id="facility" class="alt">
+<section id="facility">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-label">Facility</div>
@@ -408,7 +411,7 @@
 </section>
 
 <!-- 6. 상담 예약 -->
-<section id="consult">
+<section id="consult" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-label">Reservation</div>
