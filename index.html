@@ -118,6 +118,35 @@
   .director blockquote{font-weight:800;color:var(--forest);font-size:1.2rem;line-height:1.5;border-left:5px solid var(--lime);padding-left:16px;margin-bottom:24px}
   @media(max-width:760px){.director{grid-template-columns:1fr;gap:0;padding:0 26px}.director .photo{margin-right:auto!important}.director .d-text{padding:36px 0 10px}.director .photo{max-width:224px;margin:0 auto}.director::after{right:50%;margin-right:-112px;width:224px;height:224px}}
 
+  /* Curriculum (dark) */
+  section.dark{background:var(--forest);color:#fff;position:relative;overflow:hidden}
+  section.dark .sec-head h2{color:#fff}
+  section.dark .sec-head p{color:rgba(255,255,255,.72)}
+  .tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .track{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:28px}
+  .track.mid{background:var(--lime);color:var(--on-lime);border-color:var(--lime)}
+  .track .tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(203,232,2,.16);color:var(--lime);margin-bottom:12px}
+  .track.mid .tag{background:var(--on-lime);color:var(--lime)}
+  .track h3{font-size:1.2rem;font-weight:900;margin-bottom:4px}
+  .track p{font-size:.94rem;opacity:.8}
+  .sub-head{margin:72px 0 24px}
+  .sub-head h3{font-size:1.45rem;font-weight:900;color:var(--lime);letter-spacing:-.02em}
+  .sub-head p{color:rgba(255,255,255,.72);margin-top:6px}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:st}
+  .steps li{counter-increment:st;position:relative;background:rgba(255,255,255,.06);border-radius:16px;padding:22px 20px;border-top:4px solid var(--lime)}
+  .steps li::before{content:"STEP " counter(st);display:block;font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--lime);margin-bottom:6px}
+  .steps li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--lime);font-weight:900;z-index:1}
+  .steps b{display:block;font-size:1.5rem;font-weight:900}
+  .steps span{font-size:.9rem;color:rgba(255,255,255,.72)}
+  .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .pills span{border:1.5px solid var(--lime);color:var(--lime);font-weight:800;padding:8px 18px;border-radius:999px;font-size:.92rem}
+  .books{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .book{background:#fff;color:var(--ink);border-radius:16px;padding:22px 24px;border-left:6px solid var(--lime)}
+  .book b{display:block;font-size:1.12rem;font-weight:900;color:var(--forest);margin-bottom:4px}
+  .book p{font-size:.92rem;color:var(--muted)}
+  @media(max-width:900px){.tracks,.books{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(2)::after{display:none}}
+  @media(max-width:560px){.tracks,.books{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+
   /* Courses */
   .table-wrap{overflow-x:auto;border-radius:var(--radius);background:#fff;box-shadow:0 4px 24px rgba(60,80,0,.08)}
   table{width:100%;border-collapse:collapse;min-width:640px}
@@ -190,7 +219,7 @@
   .quick a{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:.76rem;font-weight:800;line-height:1.2;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .15s}
   .quick a:hover{transform:scale(1.07)}
   .quick .q1{background:var(--lime);color:var(--on-lime)}
-  .quick .q2{background:var(--forest);color:#fff}
+  .quick .q2{background:var(--forest);color:#fff;border:2px solid var(--lime)}
   .quick .q3{background:#fff;color:var(--char);font-size:1.3rem}
   @media(max-width:560px){.quick a{width:58px;height:58px;font-size:.7rem}}
 
@@ -212,6 +241,7 @@
     <button class="burger" aria-label="메뉴 열기" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
     <nav class="menu" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
       <a href="#about">학원 소개</a>
+      <a href="#curriculum">커리큘럼</a>
       <a href="#courses">수업 안내</a>
       <a href="#care">학습 관리</a>
       <a href="#facility">학원 둘러보기</a>
@@ -289,7 +319,43 @@
   </div>
 </section>
 
-<!-- 3. 수업 안내 -->
+<!-- 3. 미래엔영어 커리큘럼 -->
+<section id="curriculum" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">Curriculum</div>
+      <h2>파닉스부터 수능 1등급까지,<br>미래엔영어 커리큘럼</h2>
+      <p>아이마다 수준이 다르기에, 학생마다 다른 커리큘럼으로 학습합니다.</p>
+    </div>
+
+    <div class="tracks">
+      <div class="track"><span class="tag">느린 학습자</span><h3>맞춤 보충 프로그램</h3><p>학습 결손을 찾아 빈틈을 채웁니다.</p></div>
+      <div class="track mid"><span class="tag">표준 학습자</span><h3>표준 커리큘럼</h3><p>기초 실력을 차근차근 쌓아 올립니다.</p></div>
+      <div class="track"><span class="tag">속진 학습자</span><h3>심화 프로그램</h3><p>잘하는 학생이 한 단계 더 도전합니다.</p></div>
+    </div>
+
+    <div class="sub-head"><h3>메타인지 융합학습</h3><p>학년·진도·수준이 다른 학생들이 한 교실에서 각자의 맞춤 콘텐츠로 자기주도 학습을 합니다.</p></div>
+    <ol class="steps">
+      <li><b>계획</b><span>오늘의 목표 세우기</span></li>
+      <li><b>학습</b><span>맞춤 교재로 공부</span></li>
+      <li><b>반복</b><span>온라인 학습으로 복습</span></li>
+      <li><b>설명</b><span>배운 내용 직접 설명</span></li>
+    </ol>
+    <div class="pills"><span>하루 1차시</span><span>한 달 1권</span><span>1:1 맞춤 커리큘럼</span></div>
+
+    <div class="sub-head"><h3>단계별 대표 교재</h3><p>영역별·수준별로 설계된 100권 이상의 교재 중 학생에게 맞는 교재로 학습합니다.</p></div>
+    <div class="books">
+      <div class="book"><b>Phonics</b><p>알파벳 소리부터 Sight Words까지, 고학년은 속진 파닉스로 빠르게</p></div>
+      <div class="book"><b>Story Town</b><p>친숙한 이야기로 필수 문형을 익히고 말하기·발표력 강화</p></div>
+      <div class="book"><b>Reading Town</b><p>교과 융합 다독과 읽기 전략으로 수능 수준의 문해력 완성</p></div>
+      <div class="book"><b>Grammar Town</b><p>서·논술형 평가에 대비하는 초중등 필수 영문법</p></div>
+      <div class="book"><b>중학내신</b><p>중학 문법 완성, 선행·학기 병행, 듣기평가·모의고사 실전 대비</p></div>
+      <div class="book"><b>온라인 Focus 학습</b><p>원어민 발음, 챈트·게임, 문법 강의로 교재 학습을 온라인에서 이어서</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 수업 안내 -->
 <section id="courses" class="alt">
   <div class="wrap">
     <div class="sec-head">
