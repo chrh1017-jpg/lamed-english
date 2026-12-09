@@ -143,12 +143,21 @@
   .steps span{font-size:.9rem;color:var(--muted)}
   .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
   .pills span{background:#fff;border:1.5px solid var(--lime-2);color:var(--olive);font-weight:800;padding:8px 18px;border-radius:999px;font-size:.92rem}
-  .books{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .book{background:#fff;color:var(--ink);border-radius:16px;padding:22px 24px;border-left:6px solid var(--lime);box-shadow:0 4px 18px rgba(60,80,0,.06)}
-  .book b{display:block;font-size:1.12rem;font-weight:900;color:var(--forest);margin-bottom:4px}
-  .book p{font-size:.92rem;color:var(--muted)}
-  @media(max-width:900px){.tracks,.books{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(2)::after{display:none}}
-  @media(max-width:560px){.tracks,.books{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+  .track{position:relative}
+  .track .char{position:absolute;right:18px;top:18px;height:74px;mix-blend-mode:multiply}
+  .books{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .book{background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 6px 22px rgba(60,80,0,.08);transition:transform .2s}
+  .book:hover{transform:translateY(-4px)}
+  .book img{display:block;width:100%;aspect-ratio:720/370;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
+  .book>div{padding:20px 24px;border-top:5px solid var(--lime)}
+  .book b{display:block;font-size:1.15rem;font-weight:900;color:var(--forest);margin-bottom:4px}
+  .book p{font-size:.93rem;color:var(--muted)}
+  .extras{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .extras div{background:#fff;border-radius:16px;padding:18px 22px;border-left:6px solid var(--lime);box-shadow:0 4px 18px rgba(60,80,0,.06)}
+  .extras b{display:block;font-weight:900;color:var(--forest)}
+  .extras span{font-size:.9rem;color:var(--muted)}
+  @media(max-width:900px){.tracks{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(2)::after{display:none}}
+  @media(max-width:560px){.tracks,.books,.extras{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
 
   /* Courses */
   .table-wrap{overflow-x:auto;border-radius:var(--radius);background:#fff;box-shadow:0 4px 24px rgba(60,80,0,.08)}
@@ -332,9 +341,9 @@
     </div>
 
     <div class="tracks">
-      <div class="track"><span class="tag">느린 학습자</span><h3>맞춤 보충 프로그램</h3><p>학습 결손을 찾아 빈틈을 채웁니다.</p></div>
-      <div class="track mid"><span class="tag">표준 학습자</span><h3>표준 커리큘럼</h3><p>기초 실력을 차근차근 쌓아 올립니다.</p></div>
-      <div class="track"><span class="tag">속진 학습자</span><h3>심화 프로그램</h3><p>잘하는 학생이 한 단계 더 도전합니다.</p></div>
+      <div class="track"><img class="char" src="images/char_slow.webp" alt=""><span class="tag">느린 학습자</span><h3>맞춤 보충 프로그램</h3><p>학습 결손을 찾아 빈틈을 채웁니다.</p></div>
+      <div class="track mid"><img class="char" src="images/char_std.webp" alt=""><span class="tag">표준 학습자</span><h3>표준 커리큘럼</h3><p>기초 실력을 차근차근 쌓아 올립니다.</p></div>
+      <div class="track"><img class="char" src="images/char_fast.webp" alt=""><span class="tag">속진 학습자</span><h3>심화 프로그램</h3><p>잘하는 학생이 한 단계 더 도전합니다.</p></div>
     </div>
 
     <div class="sub-head"><h3>메타인지 융합학습</h3><p>학년·진도·수준이 다른 학생들이 한 교실에서 각자의 맞춤 콘텐츠로 자기주도 학습을 합니다.</p></div>
@@ -348,12 +357,14 @@
 
     <div class="sub-head"><h3>단계별 대표 교재</h3><p>영역별·수준별로 설계된 100권 이상의 교재 중 학생에게 맞는 교재로 학습합니다.</p></div>
     <div class="books">
-      <div class="book"><b>Phonics</b><p>알파벳 소리부터 Sight Words까지, 고학년은 속진 파닉스로 빠르게</p></div>
-      <div class="book"><b>Story Town</b><p>친숙한 이야기로 필수 문형을 익히고 말하기·발표력 강화</p></div>
-      <div class="book"><b>Reading Town</b><p>교과 융합 다독과 읽기 전략으로 수능 수준의 문해력 완성</p></div>
-      <div class="book"><b>Grammar Town</b><p>서·논술형 평가에 대비하는 초중등 필수 영문법</p></div>
-      <div class="book"><b>중학내신</b><p>중학 문법 완성, 선행·학기 병행, 듣기평가·모의고사 실전 대비</p></div>
-      <div class="book"><b>온라인 Focus 학습</b><p>원어민 발음, 챈트·게임, 문법 강의로 교재 학습을 온라인에서 이어서</p></div>
+      <div class="book"><img src="images/book_phonics.webp" alt="미래엔영어 Phonics 시리즈 교재"><div><b>Phonics</b><p>알파벳 소리부터 Sight Words까지, 고학년은 속진 파닉스로 빠르게</p></div></div>
+      <div class="book"><img src="images/book_storytown.webp" alt="미래엔영어 Story Town 시리즈 교재"><div><b>Story Town</b><p>친숙한 이야기로 필수 문형을 익히고 말하기·발표력 강화</p></div></div>
+      <div class="book"><img src="images/book_readingtown.webp" alt="미래엔영어 Reading Town 시리즈 교재"><div><b>Reading Town</b><p>교과 융합 다독과 읽기 전략으로 수능 수준의 문해력 완성</p></div></div>
+      <div class="book"><img src="images/book_middle.webp" alt="미래엔영어 중학내신 시리즈 교재"><div><b>중학내신</b><p>중학 문법 완성, 선행·학기 병행, 듣기평가·모의고사 실전 대비</p></div></div>
+    </div>
+    <div class="extras">
+      <div><b>Grammar Town</b><span>서·논술형 평가에 대비하는 초중등 필수 영문법</span></div>
+      <div><b>온라인 Focus 학습</b><span>원어민 발음, 챈트·게임, 문법 강의로 교재 학습을 온라인에서 이어서</span></div>
     </div>
   </div>
 </section>
