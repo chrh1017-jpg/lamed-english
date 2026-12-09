@@ -125,9 +125,13 @@
   th{background:var(--char);color:#fff;font-weight:700}
   th:first-child{border-left:6px solid var(--lime)}
   tr:last-child td{border-bottom:0}
-  td:first-child{font-weight:800;color:var(--char)}
-  td:nth-child(3){font-weight:900;color:var(--forest);font-size:1.08rem}
-  td small{font-weight:500;color:var(--muted)}
+  td small{display:block;font-weight:500;color:var(--muted);font-size:.82rem}
+  td.lv{font-weight:900;color:var(--forest);font-size:1.08rem;background:var(--lime-soft);border-right:1px solid var(--line);text-align:center;width:90px}
+  td.sub{font-weight:800;color:var(--char)}
+  td.fee{font-weight:900;color:var(--forest);font-size:1.08rem}
+  tr.grp td{border-top:2px solid #d6dbbf}
+  tbody tr:first-child td{border-top:0}
+  tr.extra td.lv{background:#fff7d6;color:#7a5b00}
   .note{margin-top:16px;color:var(--muted);font-size:.9rem}
 
   /* Gallery */
@@ -295,15 +299,19 @@
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>과정</th><th>수업 시간</th><th>수강료</th><th>비고</th></tr></thead>
+        <thead><tr><th>과정</th><th>과목</th><th>월 수업시간</th><th>교습비 (월)</th><th>비고</th></tr></thead>
         <tbody>
-          <tr><td>초등<br><small>파닉스 · 초등기초 · 초등심화</small></td><td>주 5회, 60분</td><td>250,000원</td><td>기본 교재 1권 포함</td></tr>
-          <tr><td>중등<br><small>중등기초 · 중등심화</small></td><td>주 5회, 60분</td><td>270,000원</td><td>교재비 별도</td></tr>
-          <tr><td>고등<br><small>고등입시</small></td><td>주 3회, 120분</td><td>350,000원</td><td>교재비 별도</td></tr>
+          <tr class="grp"><td class="lv" rowspan="3">초등</td><td class="sub">기초 1</td><td>1,200분<small>주 5회 · 60분</small></td><td class="fee">220,000원</td><td>기본 교재 1권 포함</td></tr>
+          <tr><td class="sub">기초 2</td><td>1,200분<small>주 5회 · 60분</small></td><td class="fee">250,000원</td><td>기본 교재 1권 포함</td></tr>
+          <tr><td class="sub">심화</td><td>1,440분</td><td class="fee">300,000원</td><td>기본 교재 1권 포함</td></tr>
+          <tr class="grp"><td class="lv" rowspan="2">중등</td><td class="sub">기초</td><td>1,440분</td><td class="fee">270,000원</td><td>교재비 별도</td></tr>
+          <tr><td class="sub">심화</td><td>1,440분</td><td class="fee">300,000원</td><td>교재비 별도</td></tr>
+          <tr class="grp"><td class="lv">고등</td><td class="sub">입시</td><td>1,440분<small>주 3회 · 120분</small></td><td class="fee">350,000원</td><td>교재비 별도</td></tr>
+          <tr class="grp extra"><td class="lv">초등</td><td class="sub">논술</td><td>640분</td><td class="fee">80,000원</td><td></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">※ 학년이 아닌 레벨별로 반을 편성하며, 한 반 정원은 최대 8명입니다. · 원어민 수업 주 1회</p>
+    <p class="note">※ 학년이 아닌 레벨별로 반을 편성하며, 한 반 정원은 최대 8명입니다. · 원어민 수업 주 1회<br>※ 교습비는 교육청에 등록·게시된 금액이며, 별도의 기타경비는 없습니다.</p>
   </div>
 </section>
 
