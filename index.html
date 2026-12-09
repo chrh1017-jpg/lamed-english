@@ -105,15 +105,18 @@
   .reason h3{color:var(--char);font-size:1.12rem;font-weight:800;margin-bottom:6px}
   .reason p{color:var(--muted);font-size:.94rem}
 
-  .director{display:grid;grid-template-columns:340px 1fr;gap:44px;align-items:center;margin-top:64px;background:var(--lime-soft);border-radius:var(--radius);padding:40px}
-  @media(max-width:760px){.director{grid-template-columns:1fr}}
-  .director .photo{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#e8ecd2;border:4px solid #fff;box-shadow:0 10px 30px rgba(23,58,42,.18)}
-  .director .photo img{width:100%;height:100%;object-fit:cover;display:block}
-  .director h3{font-weight:900;color:var(--char);font-size:1.6rem;margin-bottom:18px;letter-spacing:-.02em}
-  .director h3::before{content:"DIRECTOR";display:block;font-size:.75rem;letter-spacing:.18em;color:var(--olive);font-weight:800;margin-bottom:4px}
+  .director{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:end;margin-top:64px;background:var(--lime-soft);border-radius:var(--radius);padding:36px 48px 0;overflow:hidden;position:relative}
+  .director::after{content:"";position:absolute;right:60px;bottom:-60px;width:360px;height:360px;border-radius:50%;background:var(--lime);opacity:.35;z-index:0}
+  .director .d-text{align-self:center;padding:48px 0}
+  .director .photo{position:relative;z-index:1}
+  .director .photo img{width:100%;display:block}
+  .director h3{font-weight:800;color:var(--char);font-size:1.25rem;margin-bottom:22px;letter-spacing:-.02em}
+  .director h3::before{content:"DIRECTOR";display:block;font-size:.75rem;letter-spacing:.18em;color:var(--olive);font-weight:800;margin-bottom:6px}
+  .director h3 strong{display:block;font-size:2.2rem;font-weight:900;color:var(--forest);line-height:1.2;margin-top:2px}
   .director dl{display:grid;grid-template-columns:70px 1fr;gap:10px 16px;font-size:.96rem}
   .director dt{color:var(--olive);font-weight:800}
   .director blockquote{font-weight:800;color:var(--forest);font-size:1.2rem;line-height:1.5;border-left:5px solid var(--lime);padding-left:16px;margin-bottom:24px}
+  @media(max-width:760px){.director{grid-template-columns:1fr;gap:0;padding:0 26px}.director .d-text{padding:36px 0 10px}.director .photo{max-width:300px;margin:0 auto}.director::after{right:50%;margin-right:-150px;width:300px;height:300px}}
 
   /* Courses */
   .table-wrap{overflow-x:auto;border-radius:var(--radius);background:#fff;box-shadow:0 4px 24px rgba(60,80,0,.08)}
@@ -269,15 +272,15 @@
     </div>
 
     <div class="director">
-      <div class="photo"><img src="images/director.jpg" alt="미래엔영어 라메드어학원 원장 강현희"></div>
-      <div>
-        <h3>원장 강현희</h3>
+      <div class="d-text">
+        <h3>라메드어학원 원장 <strong>강현희</strong></h3>
         <blockquote>"易地思之(역지사지)의 마음으로<br>아이들을 가르치자"</blockquote>
         <dl>
           <dt>경력</dt><dd>YBM SISA</dd>
           <dt>운영</dt><dd>2020년 미래엔영어 라메드어학원 개원</dd>
         </dl>
       </div>
+      <div class="photo"><img src="images/director.webp" alt="미래엔영어 라메드어학원 원장 강현희"></div>
     </div>
   </div>
 </section>
