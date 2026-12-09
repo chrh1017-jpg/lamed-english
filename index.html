@@ -105,10 +105,10 @@
   .reason h3{color:var(--char);font-size:1.12rem;font-weight:800;margin-bottom:6px}
   .reason p{color:var(--muted);font-size:.94rem}
 
-  .director{display:grid;grid-template-columns:1fr 210px;gap:40px;align-items:end;margin-top:64px;background:var(--lime-soft);border-radius:var(--radius);padding:36px 48px 0;overflow:hidden;position:relative}
-  .director::after{content:"";position:absolute;right:56px;bottom:-40px;width:220px;height:220px;border-radius:50%;background:var(--lime);opacity:.35;z-index:0}
+  .director{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:40px;align-items:end;margin-top:64px;background:var(--lime-soft);border-radius:var(--radius);padding:36px 48px 0;overflow:hidden;position:relative}
+  .director::after{content:"";position:absolute;right:50px;bottom:-70px;width:420px;height:420px;border-radius:50%;background:var(--lime);opacity:.35;z-index:0}
   .director .d-text{align-self:center;padding:48px 0}
-  .director .photo{position:relative;z-index:1}
+  .director .photo{position:relative;z-index:1;margin-right:20px}
   .director .photo img{width:100%;display:block}
   .director h3{font-weight:800;color:var(--char);font-size:1.25rem;margin-bottom:22px;letter-spacing:-.02em}
   .director h3::before{content:"DIRECTOR";display:block;font-size:.75rem;letter-spacing:.18em;color:var(--olive);font-weight:800;margin-bottom:6px}
@@ -116,7 +116,7 @@
   .director dl{display:grid;grid-template-columns:60px 1fr;gap:14px 16px;font-size:.96rem;line-height:1.7}
   .director dt{color:var(--olive);font-weight:800}
   .director blockquote{font-weight:800;color:var(--forest);font-size:1.2rem;line-height:1.5;border-left:5px solid var(--lime);padding-left:16px;margin-bottom:24px}
-  @media(max-width:760px){.director{grid-template-columns:1fr;gap:0;padding:0 26px}.director .d-text{padding:36px 0 10px}.director .photo{max-width:200px;margin:0 auto}.director::after{right:50%;margin-right:-105px;width:210px;height:210px}}
+  @media(max-width:760px){.director{grid-template-columns:1fr;gap:0;padding:0 26px}.director .photo{margin-right:auto!important}.director .d-text{padding:36px 0 10px}.director .photo{max-width:320px;margin:0 auto}.director::after{right:50%;margin-right:-160px;width:320px;height:320px}}
 
   /* Courses */
   .table-wrap{overflow-x:auto;border-radius:var(--radius);background:#fff;box-shadow:0 4px 24px rgba(60,80,0,.08)}
