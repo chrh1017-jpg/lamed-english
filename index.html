@@ -175,13 +175,20 @@
   .note{margin-top:16px;color:var(--muted);font-size:.9rem}
 
   /* Gallery */
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  @media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}
-  .gallery button{aspect-ratio:4/3;border:0;border-radius:16px;background:#e8ecd2;color:#7c8658;font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer;transition:transform .15s}
-  .gallery button:hover{transform:scale(1.02)}
-  .lightbox{position:fixed;inset:0;background:rgba(15,25,10,.9);display:none;align-items:center;justify-content:center;z-index:100}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr);gap:10px}}
+  .gallery button{position:relative;aspect-ratio:3/4;border:0;padding:0;border-radius:16px;overflow:hidden;background:#e8ecd2;font-family:inherit;cursor:pointer}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+  .gallery button:hover img{transform:scale(1.05)}
+  .gallery span{position:absolute;left:10px;bottom:10px;background:rgba(23,58,42,.85);color:#fff;font-size:.85rem;font-weight:700;padding:5px 12px;border-radius:999px}
+  .gallery button:hover span{background:var(--lime);color:var(--on-lime)}
+  .lightbox{position:fixed;inset:0;background:rgba(8,12,6,.95);display:none;align-items:center;justify-content:center;z-index:100}
   .lightbox.open{display:flex}
-  .lightbox .stage{width:min(860px,90vw);aspect-ratio:4/3;background:#e8ecd2;border-radius:16px;display:grid;place-items:center;color:#5a6440;font-size:1.1rem;font-weight:700}
+  .lightbox .stage{max-width:90vw;text-align:center;color:#fff}
+  .lightbox .stage img{max-width:90vw;max-height:80vh;border-radius:12px;display:block;margin:0 auto}
+  .lightbox .stage p{margin-top:12px;font-weight:700}
+  .lightbox .stage small{opacity:.6;margin-left:8px;font-weight:400}
   .lb-btn{position:absolute;background:rgba(203,232,2,.2);color:#fff;border:0;width:50px;height:50px;border-radius:50%;font-size:1.4rem;cursor:pointer}
   .lb-btn:hover{background:var(--lime);color:var(--on-lime)}
   .lb-prev{left:20px}.lb-next{right:20px}.lb-close{top:20px;right:20px}
@@ -554,10 +561,10 @@
 
 <script>
   // 갤러리 (사진 자리)
-  const photos=['안내데스크','상담실','복도','대강의실','강의실','소규모 강의실','개별 학습실','초등 강의실','자습 공간'];
+  const photos=[['01','1강의실'],['02','1강의실'],['03','2강의실'],['04','2강의실'],['05','3강의실'],['06','4강의실'],['07','5강의실'],['08','6강의실'],['09','6강의실'],['10','북 스테이션'],['11','복도']];
   const g=document.getElementById('gallery');let cur=0;
-  photos.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p;b.onclick=()=>openLb(i);g.appendChild(b);});
-  function openLb(i){cur=i;document.getElementById('lbStage').textContent=photos[i];document.getElementById('lb').classList.add('open');}
+  photos.forEach(([f,c],i)=>{const b=document.createElement('button');b.innerHTML=`<img src="images/facility/${f}_t.webp" alt="라메드어학원 ${c}" loading="lazy"><span>${c}</span>`;b.onclick=()=>openLb(i);g.appendChild(b);});
+  function openLb(i){cur=i;const [f,c]=photos[i];document.getElementById('lbStage').innerHTML=`<img src="images/facility/${f}.webp" alt="라메드어학원 ${c}"><p>${c} <small>${i+1} / ${photos.length}</small></p>`;document.getElementById('lb').classList.add('open');}
   function closeLb(){document.getElementById('lb').classList.remove('open');}
   function moveLb(d){openLb((cur+d+photos.length)%photos.length);}
   document.addEventListener('keydown',e=>{if(!document.getElementById('lb').classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')moveLb(-1);if(e.key==='ArrowRight')moveLb(1);});
