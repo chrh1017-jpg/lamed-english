@@ -75,7 +75,9 @@ module.exports = async (req, res) => {
     const failed = Array.isArray(data.failedMessageList) ? data.failedMessageList : [];
     if (!r.ok || failed.length) {
       console.error('Solapi error', r.status, JSON.stringify(data).slice(0, 1500));
-      return res.status(502).json({ ok: false, error: '접수 알림 전송에 실패했습니다.' });
+      const f = failed[0] || {};
+      const detail = [r.status, data.errorCode, data.errorMessage, f.statusCode, f.statusMessage].filter(Boolean).join(' / ').slice(0, 300);
+      return res.status(502).json({ ok: false, error: '접수 알림 전송에 실패했습니다.', detail });
     }
     return res.status(200).json({ ok: true });
   } catch (e) {

@@ -626,9 +626,10 @@
       const r=await fetch('/api/reserve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       const j=await r.json().catch(()=>({}));
       ok=r.ok&&j.ok;
-    }catch(_){ok=false}
+      if(!ok)window.__resvErr=(j.detail||(j.missing||[]).join(',')||r.status);
+    }catch(_){ok=false;window.__resvErr='network'}
     btn.disabled=false;btn.textContent='상담 예약 신청';
-    if(!ok){err.textContent='죄송합니다. 지금 예약 접수가 되지 않았습니다. 061-287-0509로 전화 주시면 바로 도와드리겠습니다.';err.style.display='block';return;}
+    if(!ok){err.innerHTML='죄송합니다. 지금 예약 접수가 되지 않았습니다. 061-287-0509로 전화 주시면 바로 도와드리겠습니다.<br><small style="color:#999;font-weight:400">오류 코드: '+String(window.__resvErr||'').replace(/[<>&]/g,'')+'</small>';err.style.display='block';return;}
 
     const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     document.getElementById('doneMsg').innerHTML=`${esc(data.name)} 학생 · ${esc(data.method)}<br>${esc(data.date)} ${esc(data.time)}<br><br>확인 후 ${esc(data.phone)}로 확정 연락을 드리겠습니다.`;
