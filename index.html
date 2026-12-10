@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미래엔영어 라메드어학원</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
@@ -25,7 +27,7 @@
   header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:3px solid var(--lime)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
   .logo{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--char);font-size:1.25rem;letter-spacing:-.02em;line-height:1.15}
-  .logo-mark{width:42px;height:42px;border-radius:12px;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font-weight:900;font-size:1.3rem}
+  .logo-mark{width:48px;height:48px;border-radius:50%;display:block;box-shadow:0 0 0 3px var(--lime)}
   .logo small{display:block;font-weight:800;font-size:.74rem;color:var(--olive);letter-spacing:.02em}
   .menu{display:flex;gap:34px;font-weight:700;font-size:.98rem;align-items:center}
   .menu a:hover{color:var(--olive)}
@@ -254,7 +256,7 @@
 <header>
   <div class="wrap nav">
     <a href="#top" class="logo">
-      <span class="logo-mark">L</span>
+      <img class="logo-mark" src="images/logo.png" alt="라메드어학원 로고">
       <span><small>미래엔영어</small>라메드어학원</span>
     </a>
     <button class="burger" aria-label="메뉴 열기" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
