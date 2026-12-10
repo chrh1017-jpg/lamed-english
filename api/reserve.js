@@ -12,7 +12,7 @@ const orDash = v => (v && v.length ? v : '-');
 const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
 function authHeader(key, secret) {
-  const date = new Date().toISOString();
+  const date = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const salt = crypto.randomBytes(16).toString('hex');
   const signature = crypto.createHmac('sha256', secret).update(date + salt).digest('hex');
   return `HMAC-SHA256 apiKey=${key}, date=${date}, salt=${salt}, signature=${signature}`;
@@ -21,9 +21,10 @@ function authHeader(key, secret) {
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ ok: false, error: 'POST만 가능합니다.' }); }
 
-  const { SOLAPI_API_KEY: key, SOLAPI_API_SECRET: secret, SOLAPI_PFID: pfId,
-          SOLAPI_TEMPLATE_ID: templateId, NOTIFY_TO, SOLAPI_FROM } = process.env;
-  const missing = ['SOLAPI_API_KEY', 'SOLAPI_API_SECRET', 'SOLAPI_PFID', 'SOLAPI_TEMPLATE_ID', 'NOTIFY_TO'].filter(n => !process.env[n]);
+  const env = n => (process.env[n] || '').trim();
+  const key = env('SOLAPI_API_KEY'), secret = env('SOLAPI_API_SECRET'), pfId = env('SOLAPI_PFID'),
+        templateId = env('SOLAPI_TEMPLATE_ID'), NOTIFY_TO = env('NOTIFY_TO'), SOLAPI_FROM = env('SOLAPI_FROM');
+  const missing = ['SOLAPI_API_KEY', 'SOLAPI_API_SECRET', 'SOLAPI_PFID', 'SOLAPI_TEMPLATE_ID', 'NOTIFY_TO'].filter(n => !env(n));
   if (missing.length) {
     return res.status(500).json({ ok: false, error: '알림 설정이 아직 완료되지 않았습니다.', missing });
   }
