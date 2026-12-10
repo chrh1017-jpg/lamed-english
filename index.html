@@ -513,6 +513,7 @@
           <label class="chk"><input type="checkbox" id="agree"> 위 내용에 동의합니다</label>
         </details>
 
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="err" id="err"></p>
         <button type="submit" class="btn" style="width:100%">상담 예약 신청</button>
       </form>
@@ -595,7 +596,7 @@
   });
 
   // 제출
-  document.getElementById('bookingForm').addEventListener('submit',e=>{
+  document.getElementById('bookingForm').addEventListener('submit',async e=>{
     e.preventDefault();
     const v=id=>document.getElementById(id).value.trim();
     const err=document.getElementById('err');
@@ -617,10 +618,20 @@
     const data={method,name:v('name'),grade:v('grade'),school:v('school'),phone:v('phone'),date:dateEl.value,
       time:method==='전화상담'?'-':(t?t.value:'상관없음'),other:document.querySelector('input[name=other]:checked').value,
       level:v('level'),memo:v('memo')};
-    // TODO: 실제 배포 시 여기서 접수 내용을 저장/전송 (구글 시트, 문자/카톡 알림 등)
-    console.log('예약 접수',data);
+    data.website=document.getElementById('website').value;
+    const btn=e.target.querySelector('button[type=submit]');
+    btn.disabled=true;btn.textContent='접수 중...';
+    let ok=false;
+    try{
+      const r=await fetch('/api/reserve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      const j=await r.json().catch(()=>({}));
+      ok=r.ok&&j.ok;
+    }catch(_){ok=false}
+    btn.disabled=false;btn.textContent='상담 예약 신청';
+    if(!ok){err.textContent='죄송합니다. 지금 예약 접수가 되지 않았습니다. 061-287-0509로 전화 주시면 바로 도와드리겠습니다.';err.style.display='block';return;}
 
-    document.getElementById('doneMsg').innerHTML=`${data.name} 학생 · ${data.method}<br>${data.date} ${data.time}<br><br>확인 후 ${data.phone}로 확정 연락을 드리겠습니다.`;
+    const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    document.getElementById('doneMsg').innerHTML=`${esc(data.name)} 학생 · ${esc(data.method)}<br>${esc(data.date)} ${esc(data.time)}<br><br>확인 후 ${esc(data.phone)}로 확정 연락을 드리겠습니다.`;
     document.getElementById('done').classList.add('open');
     e.target.reset();document.getElementById('timeGroup').style.display='block';buildSlots();
   });
