@@ -23,8 +23,9 @@ module.exports = async (req, res) => {
 
   const { SOLAPI_API_KEY: key, SOLAPI_API_SECRET: secret, SOLAPI_PFID: pfId,
           SOLAPI_TEMPLATE_ID: templateId, NOTIFY_TO, SOLAPI_FROM } = process.env;
-  if (!key || !secret || !pfId || !templateId || !NOTIFY_TO) {
-    return res.status(500).json({ ok: false, error: '알림 설정이 아직 완료되지 않았습니다.' });
+  const missing = ['SOLAPI_API_KEY', 'SOLAPI_API_SECRET', 'SOLAPI_PFID', 'SOLAPI_TEMPLATE_ID', 'NOTIFY_TO'].filter(n => !process.env[n]);
+  if (missing.length) {
+    return res.status(500).json({ ok: false, error: '알림 설정이 아직 완료되지 않았습니다.', missing });
   }
 
   let b = req.body;
