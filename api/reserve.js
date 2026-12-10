@@ -33,15 +33,6 @@ module.exports = async (req, res) => {
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
   b = b || {};
   if (b.website) return res.status(200).json({ ok: true }); // 스팸 방지용 숨은 칸
-  if (b.diag === 'sig') { // 임시 점검: 실제 발송 없이 솔라피 인증만 확인 (잘못된 번호로 요청)
-    const r = await fetch('https://api.solapi.com/messages/v4/send-many/detail', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: authHeader(key, secret) },
-      body: JSON.stringify({ messages: [{ to: '000', kakaoOptions: { pfId, templateId, disableSms: true } }] }),
-    });
-    const data = await r.json().catch(() => ({}));
-    const f = (data.failedMessageList || [])[0] || {};
-    return res.status(200).json({ diag: [r.status, data.errorCode, data.errorMessage, f.statusCode, f.statusMessage].filter(Boolean).join(' / ') });
-  }
 
   const d = {
     method: clean(b.method, 10), name: clean(b.name, 40), grade: clean(b.grade, 20),
