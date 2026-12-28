@@ -580,7 +580,7 @@
 
 <script>
   // 갤러리 (사진 자리)
-  const photos=[['01','1강의실'],['02','1강의실'],['03','2강의실'],['04','2강의실'],['05','3강의실'],['06','4강의실'],['07','5강의실'],['08','6강의실'],['09','6강의실'],['10','북 스테이션'],['11','복도']];
+  const photos=[['01','1강의실'],['04','2강의실'],['05','3강의실'],['06','4강의실'],['07','5강의실'],['08','6강의실'],['10','북 스테이션'],['11','복도']];
   const g=document.getElementById('gallery');let cur=0;
   photos.forEach(([f,c],i)=>{const b=document.createElement('button');b.innerHTML=`<img src="images/facility/${f}_t.webp" alt="라메드어학원 ${c}" loading="lazy"><span>${c}</span>`;b.onclick=()=>openLb(i);g.appendChild(b);});
   function openLb(i){cur=i;const [f,c]=photos[i];document.getElementById('lbStage').innerHTML=`<img src="images/facility/${f}.webp" alt="라메드어학원 ${c}"><p>${c} <small>${i+1} / ${photos.length}</small></p>`;document.getElementById('lb').classList.add('open');}
