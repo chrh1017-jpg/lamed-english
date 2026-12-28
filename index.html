@@ -91,6 +91,9 @@
   .sec-label{display:inline-block;background:var(--lime);color:var(--on-lime);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
   .sec-head h2{font-weight:900;font-size:clamp(1.7rem,3.6vw,2.5rem);color:var(--char);margin-top:14px;letter-spacing:-.03em;line-height:1.3}
   .sec-head p{color:var(--muted);margin-top:10px}
+  .sec-sub{font-weight:800;font-size:1.05rem;color:var(--muted);margin-top:16px}
+  .sec-sub+h2{margin-top:6px!important}
+  .m-br{display:none}@media(max-width:600px){.m-br{display:inline}}
 
   .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -439,8 +442,9 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-label">Facility</div>
-      <h2>학원 둘러보기</h2>
-      <p>사진을 누르면 크게 볼 수 있습니다.</p>
+      <div class="sec-sub">학원 둘러보기</div>
+      <h2>스터디 카페 같은<br class="m-br"> 넓고 쾌적한 공간</h2>
+      <p>사진을 누르면 크게 보고, 화살표로 다음 사진을 넘겨 볼 수 있어요.</p>
     </div>
     <div class="gallery" id="gallery"></div>
   </div>
