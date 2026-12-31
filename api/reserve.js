@@ -1,5 +1,6 @@
-// 상담 예약 접수 → ① 학원관리 사이트 상담관리(consult_bookings)에 저장 ② 솔라피 알림톡으로 원장님께 알림
-//   둘 중 하나만 돼도 접수 완료로 봐요 (저장은 됐는데 알림만 실패해도 상담관리에는 남아요)
+// 상담 예약 접수 → 학원관리 사이트 상담관리(consult_bookings)에 저장
+//   저장되면 학원관리 서버(Supabase raon)가 원장님께 알림톡을 보내고, 결과를 예약에 적어 둬요.
+//   저장이 안 될 때만 여기서 직접 솔라피 알림톡을 보내요 (예비용)
 // 필요한 환경변수 (Vercel → Settings → Environment Variables)
 //   SOLAPI_API_KEY, SOLAPI_API_SECRET : 솔라피 API 키
 //   SOLAPI_PFID        : 카카오 채널 pfId (KA01PF...)
@@ -65,8 +66,8 @@ module.exports = async (req, res) => {
   // ① 상담관리에 저장
   let saved = false, saveErr = '';
   try { await saveBooking(d); saved = true; } catch (e) { saveErr = String(e.message || e).slice(0, 200); console.error('Booking save failed', saveErr); }
+  if (saved) return res.status(200).json({ ok: true, saved });
   if (missing.length) {
-    if (saved) return res.status(200).json({ ok: true, saved, notified: false });
     return res.status(500).json({ ok: false, error: '알림 설정이 아직 완료되지 않았습니다.', missing, detail: saveErr });
   }
 
