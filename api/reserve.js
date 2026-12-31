@@ -1,4 +1,5 @@
-// 상담 예약 접수 → 솔라피 알림톡으로 원장님께 알림
+// 상담 예약 접수 → ① 학원관리 사이트 상담관리(consult_bookings)에 저장 ② 솔라피 알림톡으로 원장님께 알림
+//   둘 중 하나만 돼도 접수 완료로 봐요 (저장은 됐는데 알림만 실패해도 상담관리에는 남아요)
 // 필요한 환경변수 (Vercel → Settings → Environment Variables)
 //   SOLAPI_API_KEY, SOLAPI_API_SECRET : 솔라피 API 키
 //   SOLAPI_PFID        : 카카오 채널 pfId (KA01PF...)
@@ -6,6 +7,25 @@
 //   NOTIFY_TO          : 알림 받을 번호 (예: 01012345678)
 //   SOLAPI_FROM        : (선택) 솔라피에 등록된 발신번호. 있으면 알림톡 실패 시 문자로 대체 발송
 const crypto = require('crypto');
+
+// 학원관리 사이트(Supabase) — 공개용(publishable) 키라 코드에 있어도 괜찮아요. 홈페이지 신청 저장만 허용돼 있어요.
+const SB_URL = 'https://ydhhimahzfxyecbekmsr.supabase.co';
+const SB_KEY = 'sb_publishable_pNpYG3tqCz-iYNf_JIGHqw_5PdbqJFR';
+async function saveBooking(d) {
+  const message = [
+    `상담 방법: ${d.method}`, `다른 영어 학습: ${d.other}`, `영어 수준: ${d.level}`, d.memo ? `문의: ${d.memo}` : '',
+  ].filter(Boolean).join('\n').slice(0, 1000);
+  const r = await fetch(`${SB_URL}/rest/v1/consult_bookings`, {
+    method: 'POST',
+    headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({
+      student_name: d.name, grade: d.grade || null, school: d.school || null, parent_phone: d.phone,
+      preferred_date: d.date, preferred_time: d.method === '전화상담' ? '전화상담' : (d.time || null),
+      message, consent: true, source: '홈페이지', status: '대기',
+    }),
+  });
+  if (!r.ok) throw new Error(`save ${r.status}: ${(await r.text()).slice(0, 300)}`);
+}
 
 const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max);
 const orDash = v => (v && v.length ? v : '-');
@@ -25,9 +45,6 @@ module.exports = async (req, res) => {
   const key = env('SOLAPI_API_KEY'), secret = env('SOLAPI_API_SECRET'), pfId = env('SOLAPI_PFID'),
         templateId = env('SOLAPI_TEMPLATE_ID'), NOTIFY_TO = env('NOTIFY_TO'), SOLAPI_FROM = env('SOLAPI_FROM');
   const missing = ['SOLAPI_API_KEY', 'SOLAPI_API_SECRET', 'SOLAPI_PFID', 'SOLAPI_TEMPLATE_ID', 'NOTIFY_TO'].filter(n => !env(n));
-  if (missing.length) {
-    return res.status(500).json({ ok: false, error: '알림 설정이 아직 완료되지 않았습니다.', missing });
-  }
 
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
@@ -44,6 +61,14 @@ module.exports = async (req, res) => {
   if (!/^01[0-9]-?\d{3,4}-?\d{4}$/.test(d.phone)) return res.status(400).json({ ok: false, error: '연락처를 확인해 주세요.' });
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return res.status(400).json({ ok: false, error: '날짜를 확인해 주세요.' });
   const day = DAYS[new Date(d.date + 'T12:00:00Z').getUTCDay()];
+
+  // ① 상담관리에 저장
+  let saved = false, saveErr = '';
+  try { await saveBooking(d); saved = true; } catch (e) { saveErr = String(e.message || e).slice(0, 200); console.error('Booking save failed', saveErr); }
+  if (missing.length) {
+    if (saved) return res.status(200).json({ ok: true, saved, notified: false });
+    return res.status(500).json({ ok: false, error: '알림 설정이 아직 완료되지 않았습니다.', missing, detail: saveErr });
+  }
 
   const message = {
     to: NOTIFY_TO.replace(/\D/g, ''),
@@ -78,11 +103,13 @@ module.exports = async (req, res) => {
       console.error('Solapi error', r.status, JSON.stringify(data).slice(0, 1500));
       const f = failed[0] || {};
       const detail = [r.status, data.errorCode, data.errorMessage, f.statusCode, f.statusMessage].filter(Boolean).join(' / ').slice(0, 300);
-      return res.status(502).json({ ok: false, error: '접수 알림 전송에 실패했습니다.', detail });
+      if (saved) return res.status(200).json({ ok: true, saved, notified: false });
+      return res.status(502).json({ ok: false, error: '접수 알림 전송에 실패했습니다.', detail: [detail, saveErr].filter(Boolean).join(' | ') });
     }
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, saved, notified: true });
   } catch (e) {
     console.error('Solapi request failed', e);
-    return res.status(502).json({ ok: false, error: '접수 알림 전송에 실패했습니다.' });
+    if (saved) return res.status(200).json({ ok: true, saved, notified: false });
+    return res.status(502).json({ ok: false, error: '접수 알림 전송에 실패했습니다.', detail: saveErr });
   }
 };
